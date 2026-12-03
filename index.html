@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICC Analyzer</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #5a5a5a;
+      --border: #e2e2e2;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", "Noto Sans Cyrillic",
+                   "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR",
+                   sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    /* ---- Sélecteur de langue ---- */
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      font-size: 0.8rem;
+      margin-bottom: 3rem;
+    }
+    .lang-switch a {
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 1px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lang-switch a:hover { color: var(--text); }
+    .lang-switch a.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+
+    /* ---- Contenu ---- */
+    header { margin-bottom: 3rem; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    p { margin-bottom: 1rem; }
+    ul { list-style: none; padding: 0; }
+    ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    ul li:last-child { border-bottom: none; }
+
+    /* ---- Galerie d'images ---- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s;
+    }
+    .gallery img:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ---- Bloc de téléchargement ---- */
+    .download {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #fafafa;
+    }
+    .download p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4rem;
+    }
+
+    /* ---- Gestion des langues (Contenu) ---- */
+    .lang { display: none; }
+    html[lang="fr"] .lang-fr,
+    html[lang="en"] .lang-en,
+    html[lang="zh"] .lang-zh,
+    html[lang="ja"] .lang-ja,
+    html[lang="ko"] .lang-ko,
+    html[lang="ar"] .lang-ar,
+    html[lang="es"] .lang-es,
+    html[lang="ru"] .lang-ru { display: block; }
+
+    /* Ajustement pour l'arabe (RTL) */
+    html[lang="ar"] body { direction: rtl; text-align: right; }
+    html[lang="ar"] .lang-switch { justify-content: flex-start; }
+    html[lang="ar"] .download { flex-direction: row-reverse; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ============ SÉLECTEUR DE LANGUE ============ -->
+    <nav class="lang-switch" id="langSwitch">
+      <a href="#" data-lang="fr">Français</a>
+      <a href="#" data-lang="en">English</a>
+      <a href="#" data-lang="zh">中文</a>
+      <a href="#" data-lang="ja">日本語</a>
+      <a href="#" data-lang="ko">한국어</a>
+      <a href="#" data-lang="ar">العربية</a>
+      <a href="#" data-lang="es">Español</a>
+      <a href="#" data-lang="ru">Русский</a>
+    </nav>
+
+    <!-- ================= FRANÇAIS ================= -->
+    <div class="lang lang-fr">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">Un outil pour explorer les profils ICC.</p>
+      </header>
+
+      <section>
+        <h2>Présentation</h2>
+        <p>ICC Analyzer est une petite application pour ouvrir, explorer et visualiser le contenu des profils ICC. Elle permet de parcourir les données d'un profil (courbes, matrices, tags…) et de les afficher de façon lisible.</p>
+        <p>Utile pour celles et ceux qui travaillent avec la couleur au quotidien — imprimeurs, photographes, développeurs.</p>
+      </section>
+
+      <section>
+        <h2>Fonctionnalités</h2>
+        <ul>
+          <li>Ouvrir un fichier de profil ICC</li>
+          <li>Explorer les données qu'il contient</li>
+          <li>Visualiser les courbes, matrices et tags</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Captures d'écran</h2>
+        <div class="gallery">
+          <img src="images/Overview_French.png" alt="Vue d'ensemble" loading="lazy">
+          <img src="images/Gamut_French.png" alt="Gamut" loading="lazy">
+          <img src="images/White_point_French.png" alt="Point blanc" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>Disponible gratuitement sur le Microsoft Store.</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">Télécharger</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ENGLISH ================= -->
+    <div class="lang lang-en">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">A tool to explore ICC profiles.</p>
+      </header>
+
+      <section>
+        <h2>Overview</h2>
+        <p>ICC Analyzer is a small app to open, explore and visualize the contents of ICC profiles. It lets you browse a profile's data (curves, matrices, tags…) and display it in a readable way.</p>
+        <p>Useful for anyone working with color on a daily basis — printers, photographers, developers.</p>
+      </section>
+
+      <section>
+        <h2>Features</h2>
+        <ul>
+          <li>Open an ICC profile file</li>
+          <li>Explore the data it contains</li>
+          <li>Visualize curves, matrices and tags</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Screenshots</h2>
+        <div class="gallery">
+          <img src="images/Overview_English.png" alt="Overview" loading="lazy">
+          <img src="images/Gamut_English.png" alt="Gamut" loading="lazy">
+          <img src="images/White_point_English.png" alt="White point" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>Available for free on the Microsoft Store.</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">Download</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= 中文 ================= -->
+    <div class="lang lang-zh">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">一款用于浏览 ICC 配置文件的工具。</p>
+      </header>
+
+      <section>
+        <h2>简介</h2>
+        <p>ICC Analyzer 是一款小型应用程序，用于打开、浏览和可视化 ICC 配置文件的内容。它可以查看配置文件中的数据（曲线、矩阵、标签等），并以清晰的方式呈现。</p>
+        <p>适合日常从事色彩工作的用户——印刷、摄影、开发人员。</p>
+      </section>
+
+      <section>
+        <h2>功能</h2>
+        <ul>
+          <li>打开 ICC 配置文件</li>
+          <li>浏览其中的数据</li>
+          <li>可视化曲线、矩阵和标签</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>截图</h2>
+        <div class="gallery">
+          <img src="images/Overview_China.png" alt="总览" loading="lazy">
+          <img src="images/Gamut_China.png" alt="色域" loading="lazy">
+          <img src="images/White_point_China.png" alt="白点" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>可在 Microsoft Store 免费获取。</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">下载</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= 日本語 ================= -->
+    <div class="lang lang-ja">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">ICC プロファイルを閲覧するためのツール。</p>
+      </header>
+
+      <section>
+        <h2>概要</h2>
+        <p>ICC Analyzer は、ICC プロファイルの内容を開いて閲覧・可視化するための小さなアプリケーションです。プロファイル内のデータ（カーブ、マトリクス、タグなど）を分かりやすく表示します。</p>
+        <p>日々カラーを扱う方——印刷、写真、開発に携わる方に。</p>
+      </section>
+
+      <section>
+        <h2>機能</h2>
+        <ul>
+          <li>ICC プロファイルを開く</li>
+          <li>含まれるデータを閲覧する</li>
+          <li>カーブ、マトリクス、タグを可視化する</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>スクリーンショット</h2>
+        <div class="gallery">
+          <img src="images/Overview_Japan.png" alt="概要" loading="lazy">
+          <img src="images/Gamut_Japan.png" alt="色域" loading="lazy">
+          <img src="images/White_point_Japan.png" alt="白色点" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>Microsoft Store で無料配信中。</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">ダウンロード</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= 한국어 ================= -->
+    <div class="lang lang-ko">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">ICC 프로파일을 살펴보는 도구.</p>
+      </header>
+
+      <section>
+        <h2>소개</h2>
+        <p>ICC Analyzer는 ICC 프로파일의 내용을 열고, 살펴보고, 시각화하기 위한 작은 애플리케이션입니다. 프로파일의 데이터(커브, 매트릭스, 태그 등)를 읽기 쉬운 형태로 보여줍니다.</p>
+        <p>색상을 일상적으로 다루는 분들—인쇄, 사진, 개발자—에게 유용합니다.</p>
+      </section>
+
+      <section>
+        <h2>기능</h2>
+        <ul>
+          <li>ICC 프로파일 파일 열기</li>
+          <li>포함된 데이터 살펴보기</li>
+          <li>커브, 매트릭스, 태그 시각화</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>스크린샷</h2>
+        <div class="gallery">
+          <img src="images/Overview_Korean.png" alt="개요" loading="lazy">
+          <img src="images/Gamut_Korean.png" alt="색역" loading="lazy">
+          <img src="images/White_point_Korean.png" alt="백색점" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>Microsoft Store에서 무료로 제공됩니다.</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">다운로드</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= العربية ================= -->
+    <div class="lang lang-ar">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">أداة لاستكشاف ملفات تعريف ICC.</p>
+      </header>
+
+      <section>
+        <h2>نظرة عامة</h2>
+        <p>ICC Analyzer تطبيق صغير لفتح محتويات ملفات تعريف ICC واستكشافها وعرضها بصريًا. يتيح تصفح بيانات الملف (المنحنيات، المصفوفات، الوسوم...) وعرضها بشكل واضح.</p>
+        <p>مفيد لكل من يتعامل مع الألوان يوميًا — الطابعون، المصورون، المطورون.</p>
+      </section>
+
+      <section>
+        <h2>الميزات</h2>
+        <ul>
+          <li>فتح ملف تعريف ICC</li>
+          <li>استكشاف البيانات التي يحتويها</li>
+          <li>عرض المنحنيات والمصفوفات والوسوم بصريًا</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>لقطات الشاشة</h2>
+        <div class="gallery">
+          <img src="images/Overview_Arab.png" alt="نظرة عامة" loading="lazy">
+          <img src="images/Gamut_Arab.png" alt="النطاق اللوني" loading="lazy">
+          <img src="images/White_point_Arab.png" alt="النقطة البيضاء" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>متوفر مجانًا على Microsoft Store.</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">تنزيل</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ESPAÑOL ================= -->
+    <div class="lang lang-es">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">Una herramienta para explorar perfiles ICC.</p>
+      </header>
+
+      <section>
+        <h2>Presentación</h2>
+        <p>ICC Analyzer es una pequeña aplicación para abrir, explorar y visualizar el contenido de los perfiles ICC. Permite recorrer los datos de un perfil (curvas, matrices, etiquetas…) y mostrarlos de forma legible.</p>
+        <p>Útil para quienes trabajan con el color a diario — impresores, fotógrafos, desarrolladores.</p>
+      </section>
+
+      <section>
+        <h2>Funciones</h2>
+        <ul>
+          <li>Abrir un archivo de perfil ICC</li>
+          <li>Explorar los datos que contiene</li>
+          <li>Visualizar curvas, matrices y etiquetas</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Capturas de pantalla</h2>
+        <div class="gallery">
+          <img src="images/Overview_Spanish.png" alt="Vista general" loading="lazy">
+          <img src="images/Gamut_Spanish.png" alt="Gama de colores" loading="lazy">
+          <img src="images/White_point_Spanish.png" alt="Punto blanco" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>Disponible gratis en Microsoft Store.</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">Descargar</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= РУССКИЙ ================= -->
+    <div class="lang lang-ru">
+      <header>
+        <h1>ICC Analyzer</h1>
+        <p class="tagline">Инструмент для изучения профилей ICC.</p>
+      </header>
+
+      <section>
+        <h2>Обзор</h2>
+        <p>ICC Analyzer — это небольшое приложение для открытия, изучения и визуализации содержимого профилей ICC. Оно позволяет просматривать данные профиля (кривые, матрицы, теги…) и отображать их в удобном для чтения виде.</p>
+        <p>Полезно для тех, кто ежедневно работает с цветом — печатников, фотографов, разработчиков.</p>
+      </section>
+
+      <section>
+        <h2>Возможности</h2>
+        <ul>
+          <li>Открытие файла профиля ICC</li>
+          <li>Изучение содержащихся в нем данных</li>
+          <li>Визуализация кривых, матриц и тегов</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Скриншоты</h2>
+        <div class="gallery">
+          <img src="images/Overview_Russia.png" alt="Обзор" loading="lazy">
+          <img src="images/Gamut_Russia.png" alt="Охват" loading="lazy">
+          <img src="images/White_point_Russia.png" alt="Белая точка" loading="lazy">
+        </div>
+      </section>
+
+      <section>
+        <div class="download">
+          <p>Доступно бесплатно в Microsoft Store.</p>
+          <a class="btn" href="https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS" target="_blank" rel="noopener">Скачать</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>© 2026 ICC Analyzer</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // --- Gestion du changement de langue ---
+    const links = document.querySelectorAll('#langSwitch a');
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      links.forEach(a => a.classList.toggle('active', a.dataset.lang === lang));
+      localStorage.setItem('icc-lang', lang);
+    }
+
+    links.forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        setLang(a.dataset.lang);
+      });
+    });
+
+    // --- Langue au chargement ---
+    const saved = localStorage.getItem('icc-lang');
+    const browser = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+    const supported = ['fr','en','zh','ja','ko','ar','es','ru'];
+    const initial = saved && supported.includes(saved)
+      ? saved
+      : (supported.includes(browser) ? browser : 'fr');
+
+    setLang(initial);
+  </script>
+
+</body>
+</html>
