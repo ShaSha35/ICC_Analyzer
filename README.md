@@ -15,5 +15,9 @@ Explore the data it contains
 Visualize curves, matrices and tags
 
 ## Link to the app
+The application is available on the Microsoft Store:
 https://apps.microsoft.com/store/detail/9PCPHTVV4417?cid=DevShareMCLPCS
+
+> **Note:** This repository hosts documentation, issue tracking, and the web demo.
+> The application itself is distributed via the Microsoft Store.
 
